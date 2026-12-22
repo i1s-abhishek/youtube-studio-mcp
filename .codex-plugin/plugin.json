@@ -31,6 +31,8 @@
       "Summarize my channel analytics for the last 28 days"
     ],
     "brandColor": "#FF0033",
-    "screenshots": []
-  }
+    "screenshots": [],
+    "composerIcon": "./assets/icon.svg"
+  },
+  "repository": "https://github.com/i1s-abhishek/youtube-studio-mcp"
 }
