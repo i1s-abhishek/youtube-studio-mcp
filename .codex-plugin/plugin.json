@@ -16,6 +16,7 @@
     "mcp"
   ],
   "mcpServers": "./.mcp.json",
+  "scripts": "./scripts",
   "interface": {
     "displayName": "YouTube Studio MCP",
     "shortDescription": "Control YouTube metadata and analytics from Codex",
