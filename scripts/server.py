@@ -623,13 +623,16 @@ class McpServer:
             if stripped.startswith(b"{"):
                 cls._ndjson = True
                 return json.loads(stripped.decode("utf-8"))
-            if line == b"\r\n":
-                break
+            if not stripped:
+                if headers:
+                    break
+                continue
             key, _, value = line.decode("utf-8").partition(":")
             headers[key.strip().lower()] = value.strip()
         length = int(headers.get("content-length", "0"))
         if length <= 0:
             return None
+        cls._ndjson = False
         body = sys.stdin.buffer.read(length)
         return json.loads(body.decode("utf-8"))
 

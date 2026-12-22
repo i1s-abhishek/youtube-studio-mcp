@@ -52,8 +52,23 @@ def test_unknown_method_is_a_jsonrpc_error() -> None:
     assert reply["error"]["code"] == -32601, reply
 
 
+def test_framing_follows_each_request() -> None:
+    first = json.dumps(INITIALIZE).encode() + b"\n"
+    body = json.dumps(TOOLS_LIST).encode()
+    second = b"Content-Length: %d\r\n\r\n" % len(body) + body
+    stdout = run_server(b"\r\n" + first + second + first)
+    line, rest = stdout.split(b"\n", 1)
+    assert json.loads(line)["id"] == 1
+    header, rest = rest.split(b"\r\n\r\n", 1)
+    assert header.startswith(b"Content-Length: ")
+    length = int(header.split(b": ", 1)[1])
+    assert json.loads(rest[:length])["id"] == 2
+    assert json.loads(rest[length:])["id"] == 1
+
+
 if __name__ == "__main__":
     test_ndjson_framing()
     test_content_length_framing()
     test_unknown_method_is_a_jsonrpc_error()
+    test_framing_follows_each_request()
     print("ok")
